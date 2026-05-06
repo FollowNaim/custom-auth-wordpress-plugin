@@ -1,0 +1,715 @@
+/* =============================================
+   Custom Auth UI — style.css
+   Pure CSS, no framework dependencies.
+   Enqueue this file in your plugin's PHP.
+   ============================================= */
+
+/* ── Google Fonts are loaded in the templates ──
+   Playfair Display (headings) + Outfit (body)   */
+
+/* ── CSS Variables ── */
+:root {
+  --brand-50: #f0fdf9;
+  --brand-100: #ccfbef;
+  --brand-200: #99f6e0;
+  --brand-300: #5eead4;
+  --brand-400: #2dd4bf;
+  --brand-500: #14b8a6;
+  --brand-600: #0d9488;
+  --brand-700: #0f766e;
+  --brand-800: #115e59;
+  --brand-900: #134e4a;
+
+  --ink: #0f1923;
+  --ink-light: #64748b;
+  --ink-xlight: #94a3b8;
+  --border: #e2e8f0;
+  --surface: #f8fafc;
+  --white: #ffffff;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-btn: 0 6px 20px rgba(20, 184, 166, 0.35);
+}
+
+/* ── Reset ── */
+.cau-wrap *,
+.cau-wrap *::before,
+.cau-wrap *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Page layout ── */
+.cau-wrap {
+  display: flex;
+  min-height: 100vh;
+  font-family: "Outfit", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Register: flip order so lottie is on left */
+.cau-wrap--register {
+  flex-direction: row-reverse;
+}
+
+/* ─────────────────────────────────────────────
+   FORM SIDE
+   ───────────────────────────────────────────── */
+.cau-form-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 680px;
+  padding: 64px 40px;
+  background: var(--white);
+  overflow: hidden;
+  z-index: 2;
+  animation: cau-slide-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cau-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Decorative blobs */
+.cau-blob {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--brand-100);
+  pointer-events: none;
+  opacity: 0.55;
+}
+.cau-blob--tl {
+  width: 200px;
+  height: 200px;
+  top: -60px;
+  left: -60px;
+  border-radius: 0 0 100% 0;
+}
+.cau-blob--br {
+  width: 140px;
+  height: 140px;
+  bottom: -40px;
+  right: -40px;
+  border-radius: 100% 0 0 0;
+  background: var(--brand-200);
+  opacity: 0.35;
+}
+.cau-blob--tr {
+  width: 200px;
+  height: 200px;
+  top: -60px;
+  right: -60px;
+  border-radius: 0 0 0 100%;
+}
+.cau-blob--bl {
+  width: 140px;
+  height: 140px;
+  bottom: -40px;
+  left: -40px;
+  border-radius: 0 100% 0 0;
+  background: var(--brand-200);
+  opacity: 0.35;
+}
+
+/* Inner max-width container */
+.cau-form-inner {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Brand ── */
+.cau-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.cau-brand__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--brand-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.4);
+}
+
+.cau-brand__name {
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+/* ── Headings ── */
+.cau-heading {
+  font-family: "Playfair Display", serif;
+  font-size: 2.6rem;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.cau-heading em {
+  font-style: italic;
+  color: var(--brand-600);
+}
+
+.cau-subheading {
+  font-size: 0.9rem;
+  color: var(--ink-xlight);
+  font-weight: 300;
+  margin-bottom: 28px;
+}
+
+/* ── Alert ── */
+.cau-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+.cau-alert--error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+/* ── Form ── */
+.cau-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── Field ── */
+.cau-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cau-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-light);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.cau-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cau-forgot {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--brand-600);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.cau-forgot:hover {
+  color: var(--brand-700);
+}
+
+/* ── Input wrapper ── */
+.cau-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cau-input-icon {
+  position: absolute;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  color: var(--ink-xlight);
+  pointer-events: none;
+  transition: color 0.15s;
+}
+
+.cau-input {
+  width: 100%;
+  padding: 13px 44px 13px 42px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-family: "Outfit", sans-serif;
+  font-size: 0.88rem;
+  color: var(--ink);
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.cau-input::placeholder {
+  color: #cbd5e1;
+}
+
+.cau-input:focus {
+  border-color: var(--brand-400);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1);
+}
+
+.cau-input:focus + .cau-input-icon,
+.cau-input-wrap:focus-within .cau-input-icon {
+  color: var(--brand-500);
+}
+
+/* Eye toggle button */
+.cau-eye-btn {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: var(--ink-xlight);
+  padding: 0;
+  transition: color 0.15s;
+}
+.cau-eye-btn:hover {
+  color: var(--ink-light);
+}
+
+/* ── Password strength ── */
+.cau-strength-bar {
+  height: 4px;
+  background: #f1f5f9;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.cau-strength-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.cau-strength-fill.cau-strength--weak {
+  background: #f87171;
+}
+.cau-strength-fill.cau-strength--fair {
+  background: #fb923c;
+}
+.cau-strength-fill.cau-strength--good {
+  background: #facc15;
+}
+.cau-strength-fill.cau-strength--strong {
+  background: var(--brand-500);
+}
+
+.cau-strength-label {
+  font-size: 0.75rem;
+  margin-top: 4px;
+  color: var(--ink-xlight);
+}
+.cau-strength-label.cau-strength--weak {
+  color: #f87171;
+}
+.cau-strength-label.cau-strength--fair {
+  color: #fb923c;
+}
+.cau-strength-label.cau-strength--good {
+  color: #ca8a04;
+}
+.cau-strength-label.cau-strength--strong {
+  color: var(--brand-600);
+}
+
+/* ── Checkbox ── */
+.cau-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  line-height: 1.5;
+  user-select: none;
+}
+.cau-checkbox-label a {
+  color: var(--brand-600);
+  font-weight: 500;
+  text-decoration: none;
+}
+.cau-checkbox-label a:hover {
+  text-decoration: underline;
+}
+
+.cau-checkbox {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--brand-500);
+  cursor: pointer;
+}
+
+/* ── Submit button ── */
+.cau-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--brand-500);
+  color: var(--white);
+  font-family: "Outfit", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition:
+    background 0.2s,
+    transform 0.15s,
+    box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.cau-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.cau-btn:hover {
+  background: var(--brand-600);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(20, 184, 166, 0.4);
+}
+.cau-btn:hover::after {
+  opacity: 1;
+}
+.cau-btn:active {
+  background: var(--brand-700);
+  transform: translateY(0);
+}
+
+/* ── Switch link ── */
+.cau-switch {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-xlight);
+}
+.cau-switch a {
+  color: var(--brand-600);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.cau-switch a:hover {
+  color: var(--brand-700);
+}
+
+/* ─────────────────────────────────────────────
+   LOTTIE SIDE
+   ───────────────────────────────────────────── */
+.cau-lottie-side {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    var(--brand-900) 0%,
+    var(--brand-700) 55%,
+    var(--brand-500) 100%
+  );
+  animation: cau-fade-in 0.8s ease both 0.1s;
+}
+
+@keyframes cau-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Alt gradient for register (flipped direction) */
+.cau-lottie-side--alt {
+  background: linear-gradient(
+    225deg,
+    var(--brand-900) 0%,
+    var(--brand-700) 55%,
+    var(--brand-500) 100%
+  );
+}
+
+/* Glowing blobs */
+.cau-lottie-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(60px);
+  opacity: 0.18;
+}
+.cau-lottie-glow--1 {
+  width: 320px;
+  height: 320px;
+  background: var(--brand-300);
+  top: 5%;
+  right: 5%;
+}
+.cau-lottie-glow--2 {
+  width: 240px;
+  height: 240px;
+  background: var(--white);
+  bottom: 8%;
+  left: 5%;
+}
+
+/* Dot grid overlay */
+.cau-lottie-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+
+/* Content */
+.cau-lottie-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px 48px;
+  max-width: 500px;
+}
+
+.cau-lottie-title {
+  font-family: "Playfair Display", serif;
+  font-size: 2.2rem;
+  color: var(--white);
+  line-height: 1.2;
+  margin-top: 8px;
+}
+.cau-lottie-title em {
+  font-style: italic;
+  color: var(--brand-200);
+}
+
+.cau-lottie-desc {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--brand-200);
+  font-weight: 300;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.65;
+}
+
+/* Decorative dots row (login) */
+.cau-dots-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 28px;
+}
+.cau-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.8);
+}
+.cau-dot--wide {
+  width: 24px;
+  background: var(--brand-300);
+}
+.cau-dot--dim {
+  opacity: 0.35;
+}
+
+/* Steps (register) */
+.cau-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+  text-align: left;
+  max-width: 260px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cau-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cau-step__num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(94, 234, 212, 0.2);
+  border: 1px solid var(--brand-300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--brand-200);
+  flex-shrink: 0;
+}
+
+.cau-step__text {
+  font-size: 0.85rem;
+  color: var(--brand-100);
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+   ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .cau-wrap,
+  .cau-wrap--register {
+    flex-direction: column;
+  }
+
+  .cau-form-side {
+    max-width: 100%;
+    padding: 48px 24px;
+  }
+
+  .cau-lottie-side {
+    min-height: 320px;
+    padding: 40px 24px;
+  }
+
+  .cau-lottie-content lottie-player {
+    width: 220px !important;
+    height: 220px !important;
+  }
+
+  .cau-lottie-title {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cau-heading {
+    font-size: 2rem;
+  }
+  .cau-form-side {
+    padding: 40px 20px;
+  }
+}
+
+/* Target body class added by PHP */
+body.cau-fullwidth-page .entry-content,
+body.cau-fullwidth-page .wp-block-post-content,
+body.cau-fullwidth-page main,
+body.cau-fullwidth-page .site-main {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+body.cau-fullwidth-page .cau-wrap {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+}
+
+/* Hide WP page title */
+body.cau-fullwidth-page .entry-title,
+body.cau-fullwidth-page .page-title {
+  display: none;
+}
+
+/* ── Full width escape for block themes (Twenty Twenty-Four etc) ── */
+body.cau-fullwidth-page {
+  overflow-x: hidden;
+}
+
+body.cau-fullwidth-page .wp-site-blocks,
+body.cau-fullwidth-page .wp-block-group,
+body.cau-fullwidth-page .wp-block-post-content,
+body.cau-fullwidth-page .entry-content,
+body.cau-fullwidth-page main,
+body.cau-fullwidth-page .site-main,
+body.cau-fullwidth-page article {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Pull cau-wrap out of any remaining constraints */
+body.cau-fullwidth-page .cau-wrap {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw !important;
+  margin-right: -50vw !important;
+}
+
+/* Hide page title */
+body.cau-fullwidth-page .entry-title,
+body.cau-fullwidth-page .wp-block-post-title,
+body.cau-fullwidth-page h1.page-title {
+  display: none !important;
+}
+
+/* Hide header/footer on auth pages (optional but recommended) */
+body.cau-fullwidth-page header.site-header,
+body.cau-fullwidth-page .wp-block-template-part[class*="header"],
+body.cau-fullwidth-page footer.site-footer,
+body.cau-fullwidth-page .wp-block-template-part[class*="footer"] {
+  display: none !important;
+}
