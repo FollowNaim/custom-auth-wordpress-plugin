@@ -713,3 +713,67 @@ body.cau-fullwidth-page footer.site-footer,
 body.cau-fullwidth-page .wp-block-template-part[class*="footer"] {
   display: none !important;
 }
+
+/* ── Social Login ─────────────────────────────────────────── */
+.cau-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 16px;
+  color: var(--cau-muted, #94a3b8);
+  font-size: 12px;
+  font-family: 'Outfit', sans-serif;
+}
+.cau-divider::before,
+.cau-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--cau-border, rgba(148,163,184,.2));
+}
+
+.cau-social-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cau-social-btn {
+  flex: 1;
+  min-width: 100px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity .15s, transform .15s;
+  border: 1px solid transparent;
+}
+.cau-social-btn:hover {
+  opacity: .85;
+  transform: translateY(-1px);
+}
+
+/* Google — white card */
+.cau-social-btn--google {
+  background: #fff;
+  color: #3c4043;
+  border-color: #dadce0;
+}
+
+/* Facebook — brand blue */
+.cau-social-btn--facebook {
+  background: #1877F2;
+  color: #fff;
+}
+
+/* GitHub — near-black */
+.cau-social-btn--github {
+  background: #24292f;
+  color: #fff;
+}
